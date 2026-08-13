@@ -1,0 +1,26 @@
+# Go 编译产物
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/salvage
+/salvage_service
+
+# 测试 / 覆盖率
+*.test
+*.out
+coverage.txt
+
+# IDE
+.idea/
+.vscode/
+
+# 本地运行时数据（SALVAGE_DATA_DIR 默认指向此）
+data/
+logs/
+*.log
+
+# 环境配置
+.env
+.env.local

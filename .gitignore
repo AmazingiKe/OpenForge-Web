@@ -1,0 +1,99 @@
+# Logs
+/logs/
+*.log
+
+# 运行时产物: logs / salvage_locks / uploads 等, 一律不入库
+/runtime/
+
+# 脚本产物 (CSV 报表 / 一次性输出)
+/outputs/
+/server/outputs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+dev-debug.log
+
+# Dependencies and build outputs
+node_modules/
+dist/
+dist-ssr/
+build/
+/forge-docs-site/node_modules/
+/forge-docs-site/build/
+/forge-docs-site/.docusaurus/
+/forge-docs-site/.cache-loader/
+/forge-docs-site/blog/
+/forge-docs-site/docs/
+/forge-docs-site/static/
+
+# Environment files
+# 所有目录中的真实环境文件都不能进入开源仓库；只保留示例模板。
+**/.env
+**/.env.*
+!**/.env.example
+*.local
+
+# 本机/生产部署配置（公开版仅保留对应的 *.example.json）
+**/config.json
+!**/config.example.json
+
+# 部署脚本运行产物
+/deploy/pusher/logs/
+/deploy/pusher/dist/
+
+# dev kitool 运行产物 (REPL 历史 + preview 日志)
+/scripts/server_dev_tools/logs/
+
+# 构建指纹 (由 deploy/pusher/domains/release_meta/build_info.py 每次构建生成, 不入库)
+/build-info.json
+
+# Editor and IDE files
+/.vscode/*
+!/.vscode/extensions.json
+/.idea/
+/.trae/
+/.cursor/
+/.qoder/
+/.mcp.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Local tools / scratch space
+/tools/
+/.recode/
+
+# ide files 
+/.pytest_cache
+/.ruff_cache
+/.vscode
+
+
+# 同步
+_gsdata/
+*._gs
+*.gsl
+*.log
+
+# Claude Code local settings（个人本地配置，不入库）
+.claude/settings.local.json
+
+# 临时文件夹
+temp/
+
+# 企业微信域名验证文件（由部署环境单独提供）
+server/wecom_service/config/WW_verify_*.txt

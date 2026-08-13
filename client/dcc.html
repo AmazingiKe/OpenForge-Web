@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>%FORGE_APP_NAME% DCC</title>
+  <link rel="icon" href="/forge_favicon_v01.png" />
+  <script>
+  (function() {
+    var html = document.documentElement;
+    html.classList.remove('dark');
+    html.classList.add('light');
+    html.style.colorScheme = 'light';
+    var observer = new MutationObserver(function() {
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+      }
+      html.style.colorScheme = 'light';
+    });
+    observer.observe(html, { attributes: true, attributeFilter: ['class'] });
+  })();
+</script>
+  <style>
+    html,
+    body {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900">
+  <div id="root"></div>
+  <script type="module" src="/src/dcc-main.tsx"></script>
+</body>
+
+</html>

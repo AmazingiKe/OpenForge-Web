@@ -1,0 +1,131 @@
+/* 设计 Token 定义 */
+/* :root 存值（VSCode 颜色拾取器可用），@theme inline 映射给 Tailwind 生成工具类 */
+
+:root {
+  /* ── 品牌色 ── */
+  --color-primary:       #295E73;
+  --color-primary-light: #7EADBF;
+  --color-primary-pale:  #C1D6D9;
+  --color-primary-dark:  #012326;
+
+  /* ── 功能色 ── */
+  --color-danger:        #BF463B;
+  --color-danger-light:  #fbf2f1;
+  --color-success:       #4a8f5e;
+  --color-success-light: #e8f3eb;
+  --color-warning:       #b88a2c;
+  --color-warning-light: #fdf5e2;
+
+  /* ── 文字色（亮色模式） ── */
+  --color-text-base:      #012326;
+  --color-text-secondary: #12314b;
+  --color-text-muted:     #6B7C85;
+  --color-text-disabled:  #C1D6D9;
+  --color-text-inverse:   #FFFFFF;
+
+  /* ── 背景色 ── */
+  --color-bg-subtle:    #b6d5d9;
+  --color-bg-dark:      #012326;
+  --color-bg-page-dark: #012326; /* 登录页、深色全屏背景 */
+
+  /* ── 边框色 ── */
+  --color-border-base:   #C1D6D9;
+  --color-border-strong: #7EADBF;
+  --color-border-focus:  #295E73;
+  --color-border-danger: #BF463B;
+
+  /* ── Neutral Fallback（badge / 颜色预览占位） ── */
+  --color-neutral-fallback: #808080; 
+  --color-neutral-light:    #EEEEEE;
+  --color-neutral-pale:     #CCCCCC;
+
+  /* ── Surface（UI 层次色） ── */
+  --color-surface-base:     #ebebeb;
+  --color-surface-elevated: #ffffff;
+  --color-surface-overlay:  #ffffff;
+  --color-surface-border:   #ffffff;
+
+  /* ── Account 专属（Apple 账户外观，appleid.apple.com 风格，与品牌色解耦） ── */
+  --color-account-accent: #0071e3; /* Apple 蓝: link / active / 主按钮 */
+  --color-account-text:   #1d1d1f; /* 主文字 */
+  --color-account-muted:  #6e6e73; /* 副文字 / 描述 */
+  --color-account-border: #d2d2d7; /* 卡片 / 分隔线极淡边框 */
+
+  /* ── Timeline 时间条交互 ── */
+  --color-timeline-selection: var(--color-account-accent); /* 选中高亮蓝，复用 Apple 蓝体系 */
+
+  /* ── DCC 专属深色（Maya/Nuke 内嵌面板，始终暗色） ── */
+  --color-dcc-bg:     #1a1a1a;
+  --color-dcc-header: #252525;
+  --color-dcc-border: #3a3a3a;
+  --color-dcc-text:   #d0d0d0;
+  --color-dcc-accent: #7EADBF;
+}
+
+/* 暗色模式覆盖：同一品牌色系往深处走 */
+.dark {
+  --color-text-base:      #C1D6D9;
+  --color-text-secondary: #7EADBF;
+  --color-text-muted:     #295E73;
+  --color-text-disabled:  #012326;
+  --color-bg-subtle:      #295E73;
+  --color-bg-dark:        #C1D6D9;
+  --color-border-base:    #295E73;
+  --color-border-strong:  #7EADBF;
+
+  /* surface 暗色 */
+  --color-surface-base:     #012326;
+  --color-surface-elevated: #0d3840;
+  --color-surface-overlay:  #1a4a52;
+  --color-surface-border:   #295E73;
+}
+
+/* Tailwind v4 工具类生成：@theme inline 引用 :root 变量 */
+@theme inline {
+  --color-primary:       var(--color-primary);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-pale:  var(--color-primary-pale);
+  --color-primary-dark:  var(--color-primary-dark);
+
+  --color-danger:        var(--color-danger);
+  --color-danger-light:  var(--color-danger-light);
+  --color-success:       var(--color-success);
+  --color-success-light: var(--color-success-light);
+  --color-warning:       var(--color-warning);
+  --color-warning-light: var(--color-warning-light);
+
+  --color-text-base:      var(--color-text-base);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted:     var(--color-text-muted);
+  --color-text-disabled:  var(--color-text-disabled);
+  --color-text-inverse:   var(--color-text-inverse);
+
+  --color-bg-subtle:    var(--color-bg-subtle);
+  --color-bg-dark:      var(--color-bg-dark);
+  --color-bg-page-dark: var(--color-bg-page-dark);
+
+  --color-border-base:   var(--color-border-base);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-focus:  var(--color-border-focus);
+  --color-border-danger: var(--color-border-danger);
+
+  --color-neutral-fallback: var(--color-neutral-fallback);
+  --color-neutral-light:    var(--color-neutral-light);
+  --color-neutral-pale:     var(--color-neutral-pale);
+
+  --color-surface-base:     var(--color-surface-base);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-overlay:  var(--color-surface-overlay);
+  --color-surface-border:   var(--color-surface-border);
+
+  --color-account-accent: var(--color-account-accent);
+  --color-account-text:   var(--color-account-text);
+  --color-account-muted:  var(--color-account-muted);
+  --color-account-border: var(--color-account-border);
+
+  --color-dcc-bg:     var(--color-dcc-bg);
+  --color-dcc-header: var(--color-dcc-header);
+  --color-dcc-border: var(--color-dcc-border);
+  --color-dcc-text:   var(--color-dcc-text);
+  --color-dcc-accent: var(--color-dcc-accent);
+}

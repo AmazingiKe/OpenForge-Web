@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>%FORGE_VERSION%</title>
+  <link rel="icon" href="/forge_favicon_v01.png" />
+  <script>
+  (function() {
+    var html = document.documentElement;
+    html.classList.remove('dark');
+    html.classList.add('light');
+    html.style.colorScheme = 'light';
+    var observer = new MutationObserver(function() {
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+      }
+      html.style.colorScheme = 'light';
+    });
+    observer.observe(html, { attributes: true, attributeFilter: ['class'] });
+  })();
+</script>
+  <style>
+    /* Transition effect */
+    html,
+    body {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Custom scrollbar for horizontal timeline */
+    .hide-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #E5E7EB;
+      border-radius: 20px;
+    }
+
+    /* Diagonal pattern for weekends */
+    .pattern-diagonal {
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(0, 0, 0, 0.03) 5px, rgba(0, 0, 0, 0.03) 10px);
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "recharts": "https://aistudiocdn.com/recharts@^2.13.0",
+    "date-fns": "https://aistudiocdn.com/date-fns@^4.1.0",
+    "@nivo/line": "https://esm.sh/@nivo/line@^0.99.0",
+    "pinyin-pro": "https://esm.sh/pinyin-pro@^3.27.0"
+  }
+}
+</script>
+</head>
+
+<body class="bg-white text-gray-900">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

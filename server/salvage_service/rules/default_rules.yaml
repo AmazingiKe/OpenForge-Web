@@ -1,0 +1,90 @@
+version: "1.0"
+
+# 白名单：命中即不入扫描候选（永不动）
+# 灯光/特效/合成/绘画工程文件一律保护
+white_list:
+  - "*.ma"
+  - "*.mb"
+  - "*.nk"
+  - "*.nknc"
+  - "*.hip"
+  - "*.hipnc"
+  - "*.hiplc"
+  - "*.c4d"
+  - "*.blend"
+  - "*.blend1"
+  - "*.psd"
+  - "*.psb"
+  - "*.ai"
+  - "*.kra"
+  - "*.spp"
+  - "*.zpr"
+  - "*.ztl"
+  - "*.usd"
+  - "*.usda"
+  - "*.usdc"
+  - "*.abc"
+  - "*.fbx"
+
+rules:
+  - name: "渲染缓存"
+    match:
+      patterns:
+        - "*_tmp/*"
+        - "*/render_cache/*"
+        - "*/cache/*"
+        - "*/ifd/*"
+      max_age_days: 30
+    classify:
+      label: "render_cache"
+      reason: "渲染缓存目录，>30 天未访问，建议清理"
+      confidence: 0.9
+
+  - name: "日志临时文件"
+    match:
+      patterns:
+        - "*.log"
+        - "*.tmp"
+        - "*.temp"
+      min_size_mb: 10
+    classify:
+      label: "log_file"
+      reason: "日志/临时文件，体积超过 10MB，可安全清理"
+      confidence: 0.85
+
+  - name: "备份文件"
+    match:
+      patterns:
+        - "*.bak"
+        - "*_backup.*"
+        - "*~"
+        - "*.old"
+    classify:
+      label: "backup"
+      reason: "备份文件（请二次确认无用再删）"
+      confidence: 0.7
+
+  - name: "崩溃转储"
+    match:
+      patterns:
+        - "*.dmp"
+        - "*.crash"
+        - "core.*"
+        - "hs_err_pid*.log"
+      min_size_mb: 1
+    classify:
+      label: "crash_dump"
+      reason: "崩溃转储文件，无业务价值"
+      confidence: 0.95
+
+  - name: "DCC 自动保存"
+    match:
+      patterns:
+        - "*.autosave"
+        - "*_autosave.*"
+        - "autosave_*"
+      max_age_days: 14
+    classify:
+      label: "autosave"
+      reason: "DCC 自动保存文件，>14 天未访问"
+      confidence: 0.75

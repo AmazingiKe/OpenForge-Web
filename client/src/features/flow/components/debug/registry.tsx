@@ -1,0 +1,273 @@
+import type { ComponentDoc } from './types';
+import {
+  UserSelectDemo,
+  TaskSearchSelectDemo,
+  VendorSelectDemo,
+} from './demos/selectorDemos';
+import {
+  DateFieldDemo,
+  TimePickerDemo,
+  DateRangeFieldDemo,
+  MonthYearViewDemo,
+  DateTimeRangeFieldDemo,
+  DateRangeFieldWithHalfDayDemo,
+} from './demos/dateTimeDemos';
+import {
+  TaskFormDemo,
+  ProjectFormDemo,
+  BatchEditDemo,
+  BatchDeleteDemo,
+  ProductionTaskDemo,
+  InternalTaskDemo,
+  OutsourceTaskDemo,
+  ExtraTaskDemo,
+  DeleteConfirmDemo,
+  MultiSelectDemo,
+  MultiSelectGroupableDemo,
+  MultiSelectSingleDemo,
+} from './demos/dialogDemos';
+import { SystemStatusDemo, ResourceStatsDemo } from './demos/toolDemos';
+import { PipelineTemplateManagerDemo } from './demos/pipelineTemplateDemos';
+import { AgentChatDemo } from './demos/agentChatDemos';
+
+/**
+ * 职责：DebugPanel 全部控件的文档清单 —— 左栏大纲与右栏文档的唯一数据源。
+ * 场景：新增/调整控件文档只改这一处（数据驱动）。
+ * 可替换性：Demo 引用自包含 demo 组件；不维护手写 props 表（会与源码漂移，故不留）。
+ */
+export const DEBUG_REGISTRY: ComponentDoc[] = [
+  // ===== 选择器 =====
+  {
+    id: 'user-select',
+    name: 'UserSelect',
+    cnName: '人员选择',
+    kind: '公用',
+    section: '选择器',
+    description: '多选人员下拉，支持部门过滤与图标自定义。',
+    Demo: UserSelectDemo,
+  },
+  {
+    id: 'task-search-select',
+    name: 'TaskSearchSelect',
+    cnName: '任务搜索',
+    kind: '业务',
+    section: '任务',
+    description: '任务编码搜索选择，支持已有编码联想。',
+    Demo: TaskSearchSelectDemo,
+  },
+  {
+    id: 'vendor-select-dialog',
+    name: 'VendorSelectDialog',
+    cnName: '供应商选择',
+    kind: '业务',
+    section: '外包',
+    description: '供应商选择弹层，支持搜索与公司/个人分类筛选。',
+    Demo: VendorSelectDemo,
+  },
+
+  // ===== 日期与时间 =====
+  {
+    id: 'date-field',
+    name: 'DateField',
+    cnName: '日期选择',
+    kind: '公用',
+    section: '日期与时间',
+    description: '单日期选择，带日历弹层与上下限约束。',
+    Demo: DateFieldDemo,
+  },
+  {
+    id: 'date-range-field',
+    name: 'DateRangeField',
+    cnName: '日期范围',
+    kind: '公用',
+    section: '日期与时间',
+    description: '日期区间选择，支持快捷选项。',
+    Demo: DateRangeFieldDemo,
+  },
+  {
+    id: 'month-year-view',
+    name: 'MonthYearView',
+    cnName: '年月视图',
+    kind: '公用',
+    section: '日期与时间',
+    description: '年度 12 月网格，可展示每月数据或供选择。',
+    Demo: MonthYearViewDemo,
+  },
+  {
+    id: 'date-time-range-field',
+    name: 'DateTimeRangeField',
+    cnName: '日期时间范围',
+    kind: '公用',
+    section: '日期与时间',
+    description: '精确到分钟的日期时间区间选择。',
+    Demo: DateTimeRangeFieldDemo,
+  },
+  {
+    id: 'time-picker',
+    name: 'TimePicker',
+    cnName: '时间选择',
+    kind: '公用',
+    section: '日期与时间',
+    description: '时间选择，支持步进与秒级精度。',
+    Demo: TimePickerDemo,
+  },
+  {
+    id: 'date-range-field-with-half-day',
+    name: 'DateRangeFieldWithHalfDay',
+    cnName: '半天范围',
+    kind: '公用',
+    section: '日期与时间',
+    description: '半天颗粒度的日期区间（AM/PM）。',
+    Demo: DateRangeFieldWithHalfDayDemo,
+  },
+
+  // ===== 业务弹窗 =====
+  {
+    id: 'task-form-dialog',
+    name: 'TaskFormDialog',
+    cnName: '任务表单',
+    kind: '业务',
+    section: '时间',
+    description: '排期条创建/编辑表单（RHF + Zod），含名称、子类、编码及日期。',
+    Demo: TaskFormDemo,
+  },
+  {
+    id: 'project-form-dialog',
+    name: 'ProjectFormDialog',
+    cnName: '项目表单',
+    kind: '业务',
+    section: '项目',
+    description: '项目信息表单，含预算、日期、PM/PD 负责人及主题色。',
+    Demo: ProjectFormDemo,
+  },
+  {
+    id: 'batch-edit-dialog',
+    name: 'BatchEditDialog',
+    cnName: '批量编辑',
+    kind: '业务',
+    section: '任务',
+    description: '多选任务后批量同步项目、状态、日期等属性。',
+    Demo: BatchEditDemo,
+  },
+  {
+    id: 'batch-delete-confirm-dialog',
+    name: 'BatchDeleteConfirmDialog',
+    cnName: '批量删除',
+    kind: '公用',
+    section: '反馈确认',
+    description: '批量删除二次确认，显示受影响数量。',
+    Demo: BatchDeleteDemo,
+  },
+  {
+    id: 'production-task-dialog',
+    name: 'ProductionTaskDialog',
+    cnName: '制作任务',
+    kind: '业务',
+    section: '任务',
+    description: '制作类任务创建/编辑，支持制作环节选择。',
+    Demo: ProductionTaskDemo,
+  },
+  {
+    id: 'pipeline-template-manager',
+    name: 'PipelineTemplateManager',
+    cnName: '环节预设编排',
+    kind: '业务',
+    section: '任务',
+    description: '制作环节预设的增删改与拖拽排序，落库全局共享预设。',
+    Demo: PipelineTemplateManagerDemo,
+  },
+  {
+    id: 'internal-task-dialog',
+    name: 'InternalTaskDialog',
+    cnName: '内部事务',
+    kind: '业务',
+    section: '任务',
+    description: '内部事务任务，支持非项目支出标记。',
+    Demo: InternalTaskDemo,
+  },
+  {
+    id: 'outsource-task-dialog',
+    name: 'OutsourceTaskDialog',
+    cnName: '外包任务',
+    kind: '业务',
+    section: '任务',
+    description: '外包任务，支持供应商选择。',
+    Demo: OutsourceTaskDemo,
+  },
+  {
+    id: 'extra-task-dialog',
+    name: 'ExtraTaskDialog',
+    cnName: '额外任务',
+    kind: '业务',
+    section: '任务',
+    description: '额外任务，用于临时性工作与费用。',
+    Demo: ExtraTaskDemo,
+  },
+  {
+    id: 'delete-confirm-dialog',
+    name: 'DeleteConfirmDialog',
+    cnName: '删除确认',
+    kind: '公用',
+    section: '反馈确认',
+    description: '单项删除确认，带风险提示色。',
+    Demo: DeleteConfirmDemo,
+  },
+  {
+    id: 'multi-select-dialog',
+    name: 'MultiSelectDialog',
+    cnName: '多选弹窗',
+    kind: '公用',
+    section: '选择器',
+    description: '通用多选弹窗，支持搜索、全选、分组显示。',
+    Demo: MultiSelectDemo,
+  },
+  {
+    id: 'multi-select-groupable',
+    name: 'MultiSelect · 分组可选',
+    cnName: '多选·分组可选',
+    kind: '公用',
+    section: '选择器',
+    description: '同组件开启 allowSelectGroup：分组节点解除禁选并计入全选。',
+    Demo: MultiSelectGroupableDemo,
+  },
+  {
+    id: 'multi-select-single',
+    name: 'MultiSelect · 单选',
+    cnName: '多选·单选',
+    kind: '公用',
+    section: '选择器',
+    description: '同组件开启 singleSelect：点击即选并关闭，隐藏全选、可清空。',
+    Demo: MultiSelectSingleDemo,
+  },
+
+  // ===== 业务·资金 =====
+  {
+    id: 'agent-chat',
+    name: 'AgentChatDialog',
+    cnName: 'AI 助手',
+    kind: '业务',
+    section: '资金', // 必须是 DEBUG_SECTION_ORDER['业务'] 中已登记的 section，否则不渲染
+    description: 'Notion AI 风格浮层（AG-UI）：SSE 流式问答 + 排期工具调用，金额走前端分制闭合引擎。',
+    Demo: AgentChatDemo,
+  },
+
+  // ===== 调试工具 =====
+  {
+    id: 'system-status',
+    name: '系统状态',
+    cnName: '系统状态',
+    kind: '调试工具',
+    section: '调试工具',
+    description: '后端连通性与服务器时间快览。',
+    Demo: SystemStatusDemo,
+  },
+  {
+    id: 'resource-stats',
+    name: '资源统计',
+    cnName: '资源统计',
+    kind: '调试工具',
+    section: '调试工具',
+    description: '当前用户总数与项目总数统计。',
+    Demo: ResourceStatsDemo,
+  },
+];

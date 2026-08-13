@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* 设计系统 */
+@import "./styles/tokens.css";
+@import "./styles/typography.css";
+@import "./styles/utilities.css";

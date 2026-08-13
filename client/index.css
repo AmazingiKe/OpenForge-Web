@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "./src/styles/tokens.css";
+@import "./src/styles/typography.css";
+@import "./src/styles/utilities.css";
+
+/* 暗色策略：默认全局保持亮色（无 .dark 祖先即不触发）；
+   仅当某容器显式挂 .dark 时其子树的 dark: 才生效，
+   支持页面级（如组件文档页）局部明暗切换而不污染全局。 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "HarmonyOS Sans", "Inter", sans-serif;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* 强制表单元素继承字体 */
+  input, textarea, button, select {
+    font-family: inherit;
+  }
+}
+
+@font-face {
+  font-family: 'HarmonyOS Sans';
+  src: local('HarmonyOS Sans Thin'), url('/HarmonyOS_Sans/HarmonyOS_Sans_Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HarmonyOS Sans';
+  src: local('HarmonyOS Sans Light'), url('/HarmonyOS_Sans/HarmonyOS_Sans_Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HarmonyOS Sans';
+  src: local('HarmonyOS Sans Regular'), url('/HarmonyOS_Sans/HarmonyOS_Sans_Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HarmonyOS Sans';
+  src: local('HarmonyOS Sans Medium'), url('/HarmonyOS_Sans/HarmonyOS_Sans_Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HarmonyOS Sans';
+  src: local('HarmonyOS Sans Bold'), url('/HarmonyOS_Sans/HarmonyOS_Sans_Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HarmonyOS Sans';
+  src: local('HarmonyOS Sans Black'), url('/HarmonyOS_Sans/HarmonyOS_Sans_Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
